@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Mi primer mapa</title>
+    <script src="https://maps.googleapis.com/maps/api/js?key=TU_API_KEY&callback=initMap" 
+            async defer></script>
+    <style>
+      #map {
+        height: 100%;
+        width: 100%;
+      }
+      html, body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="map"></div>
+    <script>
+      function initMap() {
+        // Coordenadas de ejemplo: Santiago de Chile
+        var ubicacion = { lat: -33.4489, lng: -70.6693 };
+        
+        // Crear el mapa centrado en la ubicación
+        var map = new google.maps.Map(document.getElementById('map'), {
+          zoom: 12,
+          center: ubicacion
+        });
+        
+        // Agregar un marcador
+        var marker = new google.maps.Marker({
+          position: ubicacion,
+          map: map,
+          title: "Aquí está Santiago"
+        });
+      }
+    </script>
+  </body>
+</html>
